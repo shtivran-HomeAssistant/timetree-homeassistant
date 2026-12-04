@@ -3,9 +3,9 @@
   "name": "TimeTree Calendar",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/shtivran-HomeAssistant/TimeTree-HA",
+  "documentation": "https://github.com/shtivran-HomeAssistant/timetree-homeassistant",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/shtivran-HomeAssistant/TimeTree-HA/issues",
+  "issue_tracker": "https://github.com/shtivran-HomeAssistant/timetree-homeassistant/issues",
   "requirements": [
     "python-dateutil>=2.8.0"
   ],

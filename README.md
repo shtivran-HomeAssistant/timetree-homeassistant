@@ -13,7 +13,7 @@ A custom Home Assistant integration that syncs your TimeTree calendars with Home
 
 ## Quick Reference
 
-**GitHub Repository**: `https://github.com/shtivran-HomeAssistant/TimeTree-HA`  
+**GitHub Repository**: `https://github.com/shtivran-HomeAssistant/timetree-homeassistant`  
 
 **HACS Installation**: Add as custom repository → Download → Configure  
 **Manual Installation**: Copy to `custom_components/timetree` → Restart → Configure
@@ -47,7 +47,7 @@ This fork is based on [C0wb0yEngineer/timetree-homeassistant](https://github.com
    - Click the **three dots menu** (⋮) in the top right corner
    - Select **Custom repositories**
    - In the dialog:
-     - **Repository**: Enter your GitHub repository URL (e.g., `https://github.com/shtivran-HomeAssistant/TimeTree-HA`)
+     - **Repository**: Enter your GitHub repository URL (e.g., `https://github.com/shtivran-HomeAssistant/timetree-homeassistant`)
      - **Category**: Select **Integration**
    - Click **Add**
 
