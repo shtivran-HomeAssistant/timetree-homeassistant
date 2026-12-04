@@ -17,6 +17,7 @@ from .timetree_api import (
     TimeTreeAuthError,
     TimeTreeConnectionError,
     convert_timetree_event,
+    is_calendar_event,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -52,10 +53,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             )
             
             # Convert TimeTree events to Home Assistant format
-            events = [convert_timetree_event(event) for event in events_data]
-            
-            _LOGGER.debug("Updated %d events from TimeTree", len(events))
-            return events
+            events = [
+                convert_timetree_event(event)
+                for event in events_data
+                if is_calendar_event(event)
+            ]
+            labels = await hass.async_add_executor_job(client.get_labels, calendar_id)
+
+            _LOGGER.debug("Updated %d events and %d labels from TimeTree", len(events), len(labels))
+            return {"events": events, "labels": labels}
 
         except TimeTreeAuthError as err:
             raise ConfigEntryAuthFailed("Authentication failed") from err

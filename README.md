@@ -13,10 +13,21 @@ A custom Home Assistant integration that syncs your TimeTree calendars with Home
 
 ## Quick Reference
 
-**GitHub Repository**: `https://github.com/renaat87/timetree-homeassistant`  
+**GitHub Repository**: `https://github.com/shtivran-HomeAssistant/TimeTree-HA`  
 
 **HACS Installation**: Add as custom repository → Download → Configure  
 **Manual Installation**: Copy to `custom_components/timetree` → Restart → Configure
+
+### Changes in this fork
+
+This fork is based on [C0wb0yEngineer/timetree-homeassistant](https://github.com/C0wb0yEngineer/timetree-homeassistant) and adds:
+
+- **Recurring events:** repeating events (e.g. yearly birthdays and anniversaries, weekly appointments) are expanded into their individual occurrences. Previously only the very first occurrence of a series was shown. Exceptions (`EXDATE`), end dates (`UNTIL`/`COUNT`) and extra dates (`RDATE`) are respected, and times stay correct across daylight saving changes.
+- **All-day events:** all-day events are now passed to Home Assistant as real all-day events (dates with an exclusive end). Previously they had zero length at midnight, so the calendar card often hid them and they never counted as active for automations.
+- **One calendar per label:** for every TimeTree label (colored tag) that is used by at least one event, an extra calendar entity is created, e.g. `calendar.timetree_tim`, `calendar.timetree_sarah`, `calendar.timetree_beide`. Each one can get its own color in Home Assistant and be used in automations per person. Labels that come into use later get their calendar automatically. The combined calendar with all events stays as before. Label calendars have the attributes `label_id`, `label_name` and `label_color`.
+- **Memos skipped:** TimeTree memos (entries without a date) are no longer imported as calendar events.
+- **Robustness:** an unparsable recurrence rule no longer breaks the calendar; the event is shown once and a single warning is logged.
+- Manifest links point to this repository; `python-dateutil` is declared as a requirement.
 
 ## Installation
 
@@ -36,7 +47,7 @@ A custom Home Assistant integration that syncs your TimeTree calendars with Home
    - Click the **three dots menu** (⋮) in the top right corner
    - Select **Custom repositories**
    - In the dialog:
-     - **Repository**: Enter your GitHub repository URL (e.g., `https://github.com/renaat87/timetree-homeassistant`)
+     - **Repository**: Enter your GitHub repository URL (e.g., `https://github.com/shtivran-HomeAssistant/TimeTree-HA`)
      - **Category**: Select **Integration**
    - Click **Add**
 
@@ -65,6 +76,7 @@ A custom Home Assistant integration that syncs your TimeTree calendars with Home
            ├── config_flow.py
            ├── const.py
            ├── manifest.json
+           ├── recurrence.py
            ├── strings.json
            ├── timetree_api.py
            └── translations/
